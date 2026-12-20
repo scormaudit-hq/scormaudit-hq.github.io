@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORM Batch Inspector — Check SCORM packages before your LMS migration</title>
+<meta name="description" content="Check hundreds of SCORM 1.2 / 2004 packages locally in your browser before an LMS migration. Free up to 20 zips; Pro adds a migration audit report and re-check diff.">
+<!--
+  PRE-LAUNCH PLACEHOLDERS (must be completed after approval, before going live):
+  - Contact email: contact@scormbatchinspector.example (reserved .example placeholder)
+  - Legal entity name / governing law / effective date on terms.html, refund.html, privacy.html
+  - Paddle checkout URLs on the [data-checkout] buttons in #pricing
+  - Brand / GitHub org name choice (candidate orgs verified available on 2026-12-20)
+  - This site is static and self-contained: no CDN, no analytics, no cookies, no network calls.
+-->
+<style>
+  :root{
+    --ink:#0b1220; --muted:#475569; --soft:#64748b; --line:#e2e8f0; --bg:#f6f8fb;
+    --card:#ffffff; --accent:#0f766e; --accent-dark:#0b5b55; --accent-soft:#ccfbf1;
+    --ok:#15803d; --ok-soft:#dcfce7; --warn:#b45309; --warn-soft:#fef3c7; --err:#b91c1c; --err-soft:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  header.site{position:sticky;top:0;z-index:20;background:rgba(246,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:16px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .brand .logo{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+  nav.top a{color:var(--muted);text-decoration:none;font-size:13.5px;margin-left:18px;font-weight:600}
+  nav.top a:hover{color:var(--ink)}
+  .hero{padding:54px 0 46px}
+  .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:40px;align-items:start}
+  .kicker{display:inline-block;background:var(--accent-soft);color:#115e59;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:16px;letter-spacing:.01em}
+  h1{font-size:clamp(32px,4.4vw,46px);line-height:1.08;margin:0 0 16px;letter-spacing:-.03em}
+  .sub{font-size:18.5px;color:var(--muted);max-width:620px;margin:0 0 24px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:14.5px;border:1px solid var(--accent);cursor:pointer;font-family:inherit;line-height:1.2}
+  .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn.secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn.secondary:hover{background:#f1f5f9;border-color:#cbd5e1}
+  .btn.small{padding:8px 12px;font-size:13px;border-radius:8px}
+  .trust-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
+  .trust-list li{position:relative;padding-left:22px}
+  .trust-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:900}
+
+  /* Demo card */
+  .demo-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 14px 40px rgba(15,23,42,.07)}
+  .demo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .demo-head b{font-size:15px}
+  .pill{display:inline-block;background:var(--accent-soft);color:#115e59;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-left:8px;letter-spacing:.02em;vertical-align:middle}
+  .demo-count{font-size:12px;color:var(--soft);white-space:nowrap}
+  .dropzone{border:2px dashed #cbd5e1;border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;background:#f8fafc;transition:border-color .15s,background .15s}
+  .dropzone:hover,.dropzone:focus-visible,.dropzone.drag{border-color:var(--accent);background:#f0fdfa;outline:none}
+  .dz-icon{font-size:22px;line-height:1;margin-bottom:6px;color:var(--accent)}
+  .dz-title{font-weight:800;font-size:15px}
+  .dz-sub{font-size:12.5px;color:var(--soft);margin-top:4px}
+  .linkbtn{background:none;border:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:700}
+  .demo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .demo-msg{margin-top:10px;padding:9px 12px;border-radius:8px;font-size:12.5px;background:#fffbeb;border:1px solid #fde68a;color:#78350f}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .sum-card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+  .sum-card b{display:block;font-size:20px;line-height:1.1}
+  .sum-card span{font-size:11.5px;color:var(--soft)}
+  .diff-banner{margin-top:10px;padding:9px 12px;border-radius:8px;font-size:12.5px;background:#ecfeff;border:1px solid #a5f3fc;color:#155e75}
+  .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}
+  th,td{padding:7px 8px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+  thead th{background:#f1f5f9;border-top:none;font-size:11.5px;color:#334155;white-space:nowrap}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  th.num{text-align:right}
+  .badge{display:inline-block;font-weight:800;font-size:11px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .badge.ok{background:var(--ok-soft);color:var(--ok)}
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge.err{background:var(--err-soft);color:var(--err)}
+  .findings{line-height:1.4;min-width:210px}
+  .findings .first{font-weight:700}
+  .findings .rest{color:var(--muted)}
+  .note{font-size:12px;color:var(--soft);margin-top:10px}
+  .note.center{text-align:center}
+  section.block{padding:52px 0;border-top:1px solid var(--line)}
+  .overline{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;font-weight:800;color:var(--accent);margin-bottom:6px}
+  h2{font-size:clamp(24px,2.8vw,31px);margin:0 0 12px;letter-spacing:-.02em;line-height:1.15}
+  h3{font-size:17px;margin:0 0 8px}
+  p{color:var(--muted)}
+  .lead{font-size:16px;max-width:760px}
+  .quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:18px}
+  .quote-grid figure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin:0}
+  .quote-grid blockquote{margin:0 0 8px;font-size:14.5px;font-weight:650;color:var(--ink);line-height:1.45}
+  .quote-grid figcaption{font-size:11.5px;color:var(--soft)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-top:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+  .card b{display:block;margin-bottom:4px;font-size:14px}
+  .card span{font-size:13px;color:var(--muted)}
+  .steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+  .steps li{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px;color:var(--muted)}
+  .steps li b{color:var(--ink)}
+  .num{flex:0 0 26px;height:26px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:800;margin-top:1px}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .price-card.featured{border:2px solid var(--accent);box-shadow:0 12px 34px rgba(15,118,110,.12)}
+  .price-card h3{font-size:16px;margin:0;color:var(--ink)}
+  .price{font-size:33px;font-weight:850;letter-spacing:-.03em;line-height:1}
+  .price span{font-size:13px;font-weight:600;color:var(--soft);letter-spacing:0}
+  .price-card p{font-size:13px;margin:0}
+  .price-card ul{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+  .price-card ul li{position:relative;padding-left:20px}
+  .price-card ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  .price-card .btn{margin-top:auto}
+  .checkout-note{margin-top:10px;font-size:12.5px;color:var(--warn);min-height:1.2em}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+  summary{font-weight:700;cursor:pointer;font-size:14px}
+  details p{margin:8px 0 0;font-size:14px}
+  footer.site{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color:var(--soft);background:#fff}
+  footer.site .foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  footer.site nav a{margin-right:14px;color:var(--muted);text-decoration:none;font-weight:600}
+  footer.site nav a:hover{text-decoration:underline}
+  footer.site p{margin:6px 0 0;max-width:820px}
+  #printArea{display:none}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .pricing-grid{grid-template-columns:1fr}
+    nav.top{display:none}
+  }
+  @media(max-width:520px){
+    .summary{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:31px}
+  }
+  @media print{
+    body{background:#fff}
+    body > *:not(#printArea){display:none !important}
+    #printArea{display:block !important;padding:24px;font-size:12px;color:#111}
+    #printArea h1{font-size:20px;margin:0 0 4px;letter-spacing:0}
+    #printArea .meta{font-size:11px;color:#475569;margin:0 0 14px}
+    #printArea .summary{display:flex;gap:8px;margin:0 0 12px}
+    #printArea .sum-card{min-width:90px}
+    #printArea .table-wrap{overflow:visible;border:1px solid #cbd5e1;border-radius:0}
+    #printArea table{font-size:10px}
+    #printArea .note{margin-top:10px}
+  }
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">✓</span> SCORM Batch Inspector</a>
+    <nav class="top" aria-label="Main">
+      <a href="#demo">Free check</a>
+      <a href="#checks">What it checks</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">For e-learning teams moving a course library to a new LMS</span>
+          <h1 id="hero-h">Check 500 SCORM packages before your LMS migration — without uploading your courses.</h1>
+          <p class="sub">Drop your <code>.zip</code> files. Get one table: SCORM version, what's broken, what to fix first, and which packages are safe to move. Everything runs in your browser.</p>
+          <div class="cta">
+            <a class="btn" href="#demo">Try the free check — up to 20 zips</a>
+            <a class="btn secondary" href="#pricing">See Pro &amp; Migration Pass</a>
+          </div>
+          <ul class="trust-list">
+            <li>No upload — files never leave your computer</li>
+            <li>No account needed for the free check</li>
+            <li>Rule-based checks for SCORM 1.2 &amp; SCORM 2004 (including 4th Edition)</li>
+          </ul>
+        </div>
+
+        <div class="demo-card" id="demo" aria-labelledby="demo-h">
+          <div class="demo-head">
+            <div><b id="demo-h">Free local batch check</b><span class="pill">BETA · IN YOUR BROWSER</span></div>
+            <span class="demo-count" id="demoCount">0 checked</span>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Drop SCORM zip files here, or press Enter to choose files">
+            <div class="dz-icon" aria-hidden="true">⇪</div>
+            <div class="dz-title">Drop <code>.zip</code> files here</div>
+            <div class="dz-sub">or <button type="button" class="linkbtn" id="chooseBtn">choose files</button> · up to 20 packages in the free check · nothing leaves this tab</div>
+            <input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden>
+          </div>
+
+          <div class="demo-actions">
+            <button type="button" class="btn small secondary" id="sampleBtn">Run 3 sample packages</button>
+          </div>
+          <div class="demo-msg" id="demoMsg" role="status" hidden></div>
+
+          <div id="demoResults" hidden>
+            <div class="summary" id="summary" aria-live="polite"></div>
+            <div class="diff-banner" id="diffBanner" role="status" hidden></div>
+            <div class="table-wrap">
+              <table id="resultTable">
+                <thead>
+                  <tr>
+                    <th scope="col">Package</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">SCORM</th>
+                    <th scope="col" class="num">E</th>
+                    <th scope="col" class="num">W</th>
+                    <th scope="col">Findings</th>
+                  </tr>
+                </thead>
+                <tbody id="resultBody"></tbody>
+              </table>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn small secondary" id="csvBtn">Export CSV</button>
+              <button type="button" class="btn small secondary" id="printBtn">Print one-page summary</button>
+              <button type="button" class="btn small secondary" id="baselineBtn">Save as baseline</button>
+            </div>
+            <p class="note">The one-page summary and re-check diff are Pro features, previewed here during beta. "Save as baseline" stores only a small list of package names and issue codes in this browser (localStorage) — never the files. Nothing is sent to us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" id="pain" aria-labelledby="pain-h">
+    <div class="wrap">
+      <span class="overline">Why this exists</span>
+      <h2 id="pain-h">The migration looked fine — until 400 courses failed to launch.</h2>
+      <p class="lead">We read public threads on r/elearning and E-Learning Heroes. The same failure modes keep coming up <em>after</em> the move — when learners can't open a course and the deadline is tomorrow.</p>
+      <div class="quote-grid">
+        <figure>
+          <blockquote>“An imsmanifest.xml file was found but it was not in the root of your zip file, please re-package your SCORM.”</blockquote>
+          <figcaption>LMS error quoted on E-Learning Heroes (2025)</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“ERROR: 106 content files are not referenced in the manifest.”</blockquote>
+          <figcaption>r/elearning, SCORM validation error (2023)</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“The selected SCORM file is invalid, please verify that it contains a valid manifest file.”</blockquote>
+          <figcaption>LMS error quoted on E-Learning Heroes (2021)</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“could my scorm be corrupted? how can I check?”</blockquote>
+          <figcaption>r/elearning (2024)</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“I receive an error: ‘An Upload Error has Occurred.’”</blockquote>
+          <figcaption>Workday upload error quoted on E-Learning Heroes (2025)</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“File Upload Service Exception: only DEFLATED entries can have EXT descriptor.”</blockquote>
+          <figcaption>SuccessFactors upload error quoted on E-Learning Heroes (2024)</figcaption>
+        </figure>
+      </div>
+      <p class="note">Real error messages and questions from public threads on r/elearning and community.articulate.com (2021–2025). Quoted as examples of the problem only — no usernames, no endorsement implied.</p>
+    </div>
+  </section>
+
+  <section class="block" id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <span class="overline">What it checks</span>
+      <h2 id="checks-h">Catch the structural problems before the LMS does.</h2>
+      <p class="lead">Rule-based checks that run entirely on your machine. Every package gets a status, a SCORM version, and a list of findings in plain language.</p>
+      <div class="grid">
+        <div class="card"><b>Missing launch file</b><span>An <code>href</code> points to a file that is not in the zip.</span></div>
+        <div class="card"><b>Missing declared files</b><span>A <code>&lt;file href&gt;</code> in the manifest is absent from the zip.</span></div>
+        <div class="card"><b>Broken <code>identifierref</code></b><span>An item or dependency points to a resource that doesn't exist.</span></div>
+        <div class="card"><b>Duplicate identifiers</b><span>Two resources, items or organizations share the same ID.</span></div>
+        <div class="card"><b>Missing titles</b><span>Organizations or items with no title.</span></div>
+        <div class="card"><b>Bad packages</b><span>Not a zip, no <code>imsmanifest.xml</code>, manifest not at the zip root, XML errors.</span></div>
+        <div class="card"><b>Mixed SCORM versions</b><span>Spot SCORM 1.2 vs 2004 packages in the same batch.</span></div>
+        <div class="card"><b>Path &amp; file hygiene</b><span>Case-only filename mismatches, backslash paths, duplicate zip entries, zero-byte files, missing <code>&lt;file&gt;</code> declarations.</span></div>
+      </div>
+      <p class="note">Scope: this is a <b>pre-migration structural audit</b>, not a full LMS runtime conformance test. For runtime testing, pair it with an LMS sandbox or SCORM Cloud. Our prototype passes 11/11 automated engine tests (valid package, missing files, duplicate IDs, broken identifierref, missing manifest, corrupt zip).</p>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <span class="overline">How it works</span>
+      <h2 id="how-h">One table for the whole library.</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><span><b>Drop your zips</b> — as many as you have (free: up to 20 per run; Pro: unlimited).</span></li>
+        <li><span class="num">2</span><span><b>Read the table</b> — one row per package: status, SCORM version, errors, warnings and the first thing to fix.</span></li>
+        <li><span class="num">3</span><span><b>Fix and re-check</b> — save a baseline, fix your packages, run again to see what got fixed and what's still open.</span></li>
+        <li><span class="num">4</span><span><b>Export the audit</b> — CSV for your team, a one-page summary for the project manager or client.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <span class="overline">Pricing</span>
+      <h2 id="pricing-h">Free local check. Paid migration audit report.</h2>
+      <p class="lead">Try the structural check on a sample of your library for free. When you're managing a whole migration, Pro adds the report, the re-check diff and history.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <p>Try it on a sample of your library.</p>
+          <ul>
+            <li>Up to 20 packages per batch</li>
+            <li>Full structural checks in your browser</li>
+            <li>Result table</li>
+            <li>CSV export</li>
+            <li>No account needed</li>
+          </ul>
+          <a class="btn secondary" href="#demo">Run a free check</a>
+        </div>
+        <div class="price-card featured">
+          <span class="pill" style="margin-left:0;align-self:flex-start">MIGRATION AUDIT REPORT + RE-CHECK DIFF</span>
+          <h3>Pro</h3>
+          <div class="price">$79<span>/ month</span></div>
+          <p>For teams migrating course libraries across projects.</p>
+          <ul>
+            <li>Unlimited packages and batches</li>
+            <li>Client-ready migration audit report (one-page summary + fix order)</li>
+            <li>Re-check diff — what got fixed, what's still broken</li>
+            <li>Saved history</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn" href="#checkout-pending" data-checkout="pro">Get Pro — $79/mo</a>
+        </div>
+        <div class="price-card">
+          <h3>Migration Pass</h3>
+          <div class="price">$129<span>/ 30 days</span></div>
+          <p>One migration project, one price.</p>
+          <ul>
+            <li>Everything in Pro for 30 days</li>
+            <li>One migration project, unlimited batches</li>
+            <li>Audit report + re-check diff</li>
+            <li>No subscription</li>
+          </ul>
+          <a class="btn secondary" href="#checkout-pending" data-checkout="pass">Get Migration Pass — $129</a>
+        </div>
+      </div>
+      <p class="checkout-note" id="checkoutNote" role="status"></p>
+      <p class="note">Prices in USD. Pro renews automatically until cancelled; cancel anytime. Migration Pass is a one-time 30-day pass. Payments will be handled by Paddle as Merchant of Record (checkout is connected at launch). No course files are uploaded or stored.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <span class="overline">FAQ</span>
+      <h2 id="faq-h">Questions, answered plainly.</h2>
+      <details><summary>Do you upload my courses?</summary><p>No. The checker runs in your browser. Your zip files never leave your computer — we don't receive, see, or store them. Once this page has loaded, the check works offline.</p></details>
+      <details><summary>What does the free check include?</summary><p>Up to 20 <code>.zip</code> packages per run, the full structural checks, the result table and CSV export. No account needed.</p></details>
+      <details><summary>What do I get with Pro?</summary><p>Unlimited packages and batches, a client-ready migration audit report, re-check diff (what got fixed, what's still broken since your last run), saved history and priority support — $79/month, cancel anytime. Checkout will be handled by Paddle.</p></details>
+      <details><summary>What is the Migration Pass?</summary><p>A one-time $129 pass for 30 days: everything in Pro for one migration project, with unlimited batches. No subscription.</p></details>
+      <details><summary>Is this a guarantee that my courses will work in my LMS?</summary><p>No. We check the package's structure and manifest. A full runtime test depends on your LMS — use an LMS sandbox or SCORM Cloud for that.</p></details>
+      <details><summary>Which standards are supported?</summary><p>SCORM 1.2 and SCORM 2004 (including 4th Edition) packages. xAPI and cmi5 are not in v1.</p></details>
+      <details><summary>Can it fix the files?</summary><p>Not in v1. It reports what to fix, where, and in what order so you can fix them in your authoring tool or zip utility.</p></details>
+      <details><summary>Is this affiliated with ADL?</summary><p>No. SCORM is a trademark of Advanced Distributed Learning (ADL). This tool is an independent checker and is not certified or endorsed by ADL.</p></details>
+      <details><summary>Do you store my email?</summary><p>Only if you contact us or buy a paid plan (the payment is processed by Paddle). The free check does not ask for an email address. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+      <details><summary>Which browsers work?</summary><p>A current Chrome, Edge, Firefox or Safari (the local unzip uses the browser's built-in DecompressionStream). Nothing to install.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-row">
+      <div><b>SCORM Batch Inspector</b> · Independent pre-migration checker</div>
+      <nav aria-label="Legal">
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:contact@scormbatchinspector.example">Contact</a>
+      </nav>
+    </div>
+    <p>SCORM is a trademark of Advanced Distributed Learning (ADL). SCORM Batch Inspector is an independent tool and is not affiliated with, endorsed by, or certified by ADL. We do not guarantee LMS compatibility; results are a structural pre-check.</p>
+    <p>This site stores no course files. The checker runs in your browser.</p>
+  </div>
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     SCORM Batch Inspector — browser-local engine (no uploads)
+     Same rule set as the Python prototype (11/11 tests PASS).
+     ============================================================ */
+
+  function sbiNormPosix(p) {
+    p = String(p || '').replace(/\\/g, '/');
+    var parts = [];
+    var segs = p.split('/');
+    for (var i = 0; i < segs.length; i++) {
+      var seg = segs[i];
+      if (seg === '' || seg === '.') continue;
+      if (seg === '..') { if (parts.length) parts.pop(); }
+      else parts.push(seg);
+    }
+    return parts.join('/');
+  }
+
+  function sbiParseZip(u8) {
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var len = u8.byteLength;
+    if (len < 22) throw new Error('not_a_zip');
+    var eocd = -1;
+    var stop = Math.max(0, len - 65557);
+    for (var i = len - 22; i >= stop; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) {
+        var commentLen = dv.getUint16(i + 20, true);
+        if (i + 22 + commentLen === len) { eocd = i; break; }
+      }
+    }
+    if (eocd < 0) throw new Error('not_a_zip');
+    var total = dv.getUint16(eocd + 10, true);
+    var cdSize = dv.getUint32(eocd + 12, true);
+    var cdOff = dv.getUint32(eocd + 16, true);
+    if (total === 0xffff || cdSize === 0xffffffff || cdOff === 0xffffffff) throw new Error('zip64_unsupported');
+    if (cdOff + cdSize > len) throw new Error('not_a_zip');
+    var td = new TextDecoder('utf-8');
+    var entries = [];
+    var p = cdOff;
+    for (var k = 0; k < total; k++) {
+      if (p + 46 > len || dv.getUint32(p, true) !== 0x02014b50) throw new Error('not_a_zip');
+      var flags = dv.getUint16(p + 8, true);
+      var method = dv.getUint16(p + 10, true);
+      var compSize = dv.getUint32(p + 20, true);
+      var uncompSize = dv.getUint32(p + 24, true);
+      var nameLen = dv.getUint16(p + 28, true);
+      var extraLen = dv.getUint16(p + 30, true);
+      var cLen = dv.getUint16(p + 32, true);
+      var localOff = dv.getUint32(p + 42, true);
+      var name = td.decode(u8.subarray(p + 46, p + 46 + nameLen));
+      entries.push({ name: name, method: method, compSize: compSize, uncompSize: uncompSize, localOff: localOff, flags: flags });
+      p += 46 + nameLen + extraLen + cLen;
+    }
+    return entries;
+  }
+
+  function sbiReadEntry(u8, entry) {
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    if (entry.localOff + 30 > u8.byteLength || dv.getUint32(entry.localOff, true) !== 0x04034b50) throw new Error('zip_corrupt');
+    var nameLen = dv.getUint16(entry.localOff + 26, true);
+    var extraLen = dv.getUint16(entry.localOff + 28, true);
+    var start = entry.localOff + 30 + nameLen + extraLen;
+    var comp = u8.subarray(start, start + entry.compSize);
+    if (entry.method === 0) return Promise.resolve(comp.slice());
+    if (entry.method !== 8) return Promise.reject(new Error('zip_method_unsupported'));
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('decompress_unsupported'));
+    var ds = new DecompressionStream('deflate-raw');
+    var stream = new Blob([comp]).stream().pipeThrough(ds);
+    return new Response(stream).arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
+  }
+
+  function sbiInspectZipBuffer(buffer, packageName) {
+    var res = { package: packageName || 'package.zip', scorm_version: 'unknown', manifest_path: '', resources: 0, files_declared: 0, errors: 0, warnings: 0, issues: [] };
+    function add(code, level, message) {
+      res.issues.push({ code: code, level: level, message: message });
+      if (level === 'ERROR') res.errors++; else res.warnings++;
+    }
+    var entries;
+    try { entries = sbiParseZip(new Uint8Array(buffer)); }
+    catch (e) {
+      add('not_a_zip', 'ERROR', (e && e.message === 'zip64_unsupported') ? 'ZIP64 archives are not supported in this beta.' : 'Cannot open as a ZIP archive (corrupt or not a .zip file).');
+      return Promise.resolve(res);
+    }
+
+    var names = entries.map(function (e) { return e.name; });
+    var count = new Map();
+    names.forEach(function (n) { count.set(n, (count.get(n) || 0) + 1); });
+    count.forEach(function (c, n) { if (c > 1) for (var i = 1; i < c; i++) add('duplicate_zip_entry', 'WARN', 'Duplicate entry inside the zip: ' + n); });
+    if (names.some(function (n) { return n.indexOf('\\') !== -1; })) add('backslash_path', 'WARN', 'Backslash path found in zip entry names.');
+
+    var manifests = entries.filter(function (e) { return e.name.toLowerCase().endsWith('imsmanifest.xml') && !e.name.endsWith('/'); });
+    if (!manifests.length) { add('no_imsmanifest', 'ERROR', 'imsmanifest.xml not found in the package.'); return Promise.resolve(res); }
+    manifests.sort(function (a, b) {
+      var da = a.name.split('/').length, db = b.name.split('/').length;
+      return (da - db) || (a.name.length - b.name.length);
+    });
+    var mp = manifests[0].name;
+    res.manifest_path = mp;
+    var manifestDir = mp.indexOf('/') !== -1 ? mp.slice(0, mp.lastIndexOf('/') + 1) : '';
+    if (manifestDir) add('manifest_not_at_root', 'ERROR', 'imsmanifest.xml is not at the zip root (found at ' + mp + ').');
+
+    return sbiReadEntry(new Uint8Array(buffer), manifests[0]).then(function (bytes) {
+      var enc = 'utf-8';
+      if (bytes.length > 1 && bytes[0] === 0xFF && bytes[1] === 0xFE) enc = 'utf-16le';
+      else if (bytes.length > 1 && bytes[0] === 0xFE && bytes[1] === 0xFF) enc = 'utf-16be';
+      var xmlText = new TextDecoder(enc).decode(bytes);
+      var doc = null;
+      try { doc = new DOMParser().parseFromString(xmlText, 'application/xml'); } catch (e2) { doc = null; }
+      if (!doc || doc.getElementsByTagName('parsererror').length) {
+        add('manifest_xml_error', 'ERROR', 'imsmanifest.xml is not well-formed XML.');
+        return res;
+      }
+      var root = doc.documentElement;
+      var all = Array.prototype.slice.call(doc.getElementsByTagName('*'));
+      function ln(el) { return (el.localName || el.nodeName || '').replace(/^.*:/, '').toLowerCase(); }
+
+      var version = 'unknown';
+      for (var vi = 0; vi < all.length; vi++) {
+        if (ln(all[vi]) === 'schemaversion' && all[vi].textContent && all[vi].textContent.trim()) { version = all[vi].textContent.trim(); break; }
+      }
+      if (version === 'unknown') {
+        var nsList = [root.namespaceURI || ''];
+        var ch = root.firstElementChild, ci = 0;
+        while (ch && ci < 5) { nsList.push(ch.namespaceURI || ''); ch = ch.nextElementSibling; ci++; }
+        var ns = nsList.join(' ');
+        if (ns.indexOf('adlcp_v1p3') !== -1 || ns.indexOf('adlnet.gov/xsd/adlcp_v1p3') !== -1) version = '2004 (namespace)';
+        else if (ns.indexOf('adlcp_rootv1p2') !== -1 || ns.indexOf('adlcp.org/xsd/adlcp_rootv1p2') !== -1) version = '1.2 (namespace)';
+      }
+      res.scorm_version = version;
+      if (version === 'unknown') add('unknown_scorm_version', 'WARN', 'Could not detect the SCORM version.');
+
+      var orgs = all.filter(function (e) { return ln(e) === 'organization'; });
+      var items = all.filter(function (e) { return ln(e) === 'item'; });
+      var resources = all.filter(function (e) { return ln(e) === 'resource'; });
+      var deps = all.filter(function (e) { return ln(e) === 'dependency'; });
+
+      if (!orgs.length) add('no_organization', 'ERROR', 'No <organization> element found.');
+      if (!resources.length) add('no_resource', 'ERROR', 'No <resource> element found.');
+
+      var nameSet = new Set(names);
+      var entryByName = new Map();
+      entries.forEach(function (e) { if (!entryByName.has(e.name)) entryByName.set(e.name, e); });
+      var lowerMap = new Map();
+      entries.forEach(function (e) {
+        if (e.name.endsWith('/')) return;
+        var k = e.name.toLowerCase();
+        if (!lowerMap.has(k)) lowerMap.set(k, []);
+        lowerMap.get(k).push(e.name);
+      });
+
+      function existsInZip(rel) {
+        var target = manifestDir ? manifestDir + sbiNormPosix(rel) : sbiNormPosix(rel);
+        if (nameSet.has(target)) return [true, null];
+        var cand = lowerMap.get(target.toLowerCase());
+        if (cand && cand.length) return [false, cand[0]];
+        return [false, null];
+      }
+      function sizeOf(rel) {
+        var target = manifestDir ? manifestDir + sbiNormPosix(rel) : sbiNormPosix(rel);
+        var e = entryByName.get(target);
+        return e ? e.uncompSize : -1;
+      }
+
+      var ridList = resources.map(function (r) { return r.getAttribute('identifier'); }).filter(Boolean);
+      var ridSet = new Set(ridList);
+      var itemIds = items.map(function (i) { return i.getAttribute('identifier'); }).filter(Boolean);
+      var orgIds = orgs.map(function (o) { return o.getAttribute('identifier'); }).filter(Boolean);
+      var allIds = ridList.concat(orgIds, itemIds);
+      var seenIds = new Set(), dupRep = new Set();
+      allIds.forEach(function (id) {
+        if (seenIds.has(id) && !dupRep.has(id)) { add('duplicate_identifier', 'ERROR', 'Duplicate identifier: ' + id); dupRep.add(id); }
+        seenIds.add(id);
+      });
+
+      res.resources = resources.length;
+
+      resources.forEach(function (r) {
+        var rid = r.getAttribute('identifier') || '(no-id)';
+        var rtype = (r.getAttribute('type') || '').toLowerCase();
+        var href = r.getAttribute('href');
+        var files = Array.prototype.slice.call(r.children).filter(function (c) { return ln(c) === 'file'; });
+        var fileRefs = files.map(function (f) { return f.getAttribute('href'); }).filter(Boolean);
+        if (rtype === 'webcontent' && !href) add('missing_launch_href', 'ERROR', 'resource ' + rid + ': missing launch href.');
+        fileRefs.forEach(function (fref) {
+          res.files_declared++;
+          var ex = existsInZip(fref);
+          if (!ex[0]) {
+            if (ex[1]) add('case_mismatch', 'WARN', fref + ' differs only by letter case from ' + ex[1]);
+            else add('missing_resource_file_declared', 'ERROR', 'resource ' + rid + ': declared file missing: ' + fref);
+          } else if (sizeOf(fref) === 0) add('empty_file', 'WARN', '0-byte file: ' + fref);
+        });
+        if (href && (!files.length || fileRefs.indexOf(href) === -1)) {
+          var ex2 = existsInZip(href);
+          if (!ex2[0]) {
+            if (ex2[1]) add('case_mismatch', 'WARN', href + ' differs only by letter case from ' + ex2[1]);
+            else add('missing_resource_file', 'ERROR', 'resource ' + rid + ': launch file missing: ' + href);
+          } else if (sizeOf(href) === 0) add('empty_file', 'WARN', '0-byte launch file: ' + href);
+          if (!files.length) add('missing_file_decl', 'WARN', 'resource ' + rid + ': no <file> declared.');
+        }
+      });
+
+      items.forEach(function (it) {
+        var tEl = Array.prototype.slice.call(it.children).find(function (c) { return ln(c) === 'title'; });
+        var title = tEl ? (tEl.textContent || '').trim() : '';
+        if (!title) add('missing_title', 'ERROR', 'item ' + (it.getAttribute('identifier') || '(no-id)') + ': missing title.');
+        var ref = it.getAttribute('identifierref');
+        if (ref && !ridSet.has(ref)) add('broken_identifierref', 'ERROR', 'item references missing resource: ' + ref);
+      });
+      deps.forEach(function (d) {
+        var ref = d.getAttribute('identifierref');
+        if (ref && !ridSet.has(ref)) add('broken_identifierref', 'ERROR', 'dependency references missing resource: ' + ref);
+      });
+      orgs.forEach(function (o) {
+        var tEl = Array.prototype.slice.call(o.children).find(function (c) { return ln(c) === 'title'; });
+        if (!tEl || !(tEl.textContent || '').trim()) add('missing_title', 'ERROR', 'organization is missing a title.');
+      });
+      return res;
+    }).catch(function (e3) {
+      add('manifest_xml_error', 'ERROR', 'Could not read imsmanifest.xml (' + (e3 && e3.message ? e3.message : 'error') + ').');
+      return res;
+    });
+  }
+
+  function sbiStatus(r) { return r.errors ? 'ERROR' : (r.warnings ? 'WARN' : 'OK'); }
+
+  /* ============================================================
+     UI
+     ============================================================ */
+  var FREE_LIMIT = 20;
+  var SAMPLE_PACKAGES = [
+    { name: '01_valid_sop_course.zip', b64: 'UEsDBBQAAAAIAOgFlF1EjbKyegEAAPYCAAAPAAAAaW1zbWFuaWZlc3QueG1sbVJNU8IwEL3zKzK501BODpPWQUWHGdAZinp0YrqVaNt0souAv97YD6DqLXlv39u3m8jLfZGzT3BobBnxMBhxBqW2qSnfIv64vh1e8Mt4IAtVmgyQmEmhJJMZcBFfTu/nt7NkPXyaLuY3w9Eo5H2rAWPevsSIb4iqiRC73S4wBVbOvoOmwLo3scdUeEhXL85a+gyrsBofhROV5rrqyWvkqKxvnXLMYy+UBZBKFalYot5AoeLpzYIl1w+rpRQt0jJt2DgMxh3VQVIcbX48fT+/gS9FnkOWQqa2OUX8YXXXDF93/lXX29XvSl9LhnKIn637qHKlgSUqAzqwK4VGoxQN3RUbgqJnOF/PlkO/8BPmIIv4apZ4NG7NE1KOOispfkzaoOI8aT1iD8EacoB26zRgK+ruvSBNR0aHCiK+g1dtS/IsZ/XbTFBbVzSkP3K2qWOaMoV9sKEiP+0jMzn8pcV/vEIEQoF0yCHQiF2VFF3EZqSzAfyDtn84HnwDUEsDBBQAAAAIAOgFlF1TL7abkAAAALYAAAAKAAAAaW5kZXguaHRtbDXOsQ6CQAwG4N2nqDfpoBc2h3KDzMREBud6V4R4cBcoJry95xGXJu3ffinuXbCyRoZOBm/wV8HT+CoVjyr1TM7gwEJgO5pmllIt0p4uKZNePJuGhugZqrCkFPU2RJ0Pd/gMbk1KYR5hekdPlqGhlmWFK829ndNiYTD+laa63Wuw2YLDh3zvjmfUMYGbpPObX1BLAwQUAAAACADoBZRdN3Qhbh4AAAAcAAAAEAAAAGFzc2V0cy9zdHlsZS5jc3NLyk+prE7LzyvRTUvMzcyptCpOzCvWLU4tykyrBQBQSwECFAMUAAAACADoBZRdRI2ysnoBAAD2AgAADwAAAAAAAAAAAAAAgAEAAAAAaW1zbWFuaWZlc3QueG1sUEsBAhQDFAAAAAgA6AWUXVMvtpuQAAAAtgAAAAoAAAAAAAAAAAAAAIABpwEAAGluZGV4Lmh0bWxQSwECFAMUAAAACADoBZRdN3Qhbh4AAAAcAAAAEAAAAAAAAAAAAAAAgAFfAgAAYXNzZXRzL3N0eWxlLmNzc1BLBQYAAAAAAwADALMAAACrAgAAAAA=' },
+    { name: '02_missing_files_course.zip', b64: 'UEsDBBQAAAAIAOgFlF0Yac0SowEAAIEDAAAPAAAAaW1zbWFuaWZlc3QueG1shVPJbtswEL37KwiekoNFSQiKwqAUBK0TGKhiwHLOBSONZLbcQNJxmq8PrcWxUqO9iW/eMjOk6O2rFOgFrONaZTiJYoxAVbrmqs3w0/Z+/hXf5jMqmeINOI94DcrzhoPNcHH3uLpfltt5sSrL1ePDPI5TPDWbIRQClMvwznuzIORwOERcOmP1L6h8pG1LXl1NAlSZn1Zr/5KYxKQn4YLVojITeYeclN1pVKY4D0IqwbOaeZZTV+1Asvzu+w9UfltvCkoGZKgMzeZJlI6lEaLkZHP0DHlhB2/Mh5pDNTRsL3yG15uHcfwu+xNzsq+/uYHtuReQr9WzZva4dZTG6Rd0JXlrewfHpBFwTUnPHHXcg5y4r7bLYp7gM8xCk+HNsgxoPuQUut4LQMnoRsnR5z+m6UXTm/jms22KrrSokeDq9/WlBErOd9OtdYK4DrLg9N5W4AbReJ401o+F/B8DGT7Ac6WVD1WMuvewcJW2si+GT4x2XdsDiQhwTqs4iXZeio+raHiY4V9MconKnAPviNCtjoxqRxIlY9/9nGdThZc1/E757B1QSwMEFAAAAAgA6AWUXVMvtpuQAAAAtgAAABUAAABjb250ZW50L2xlc3NvbjAxLmh0bWw1zrEOgkAMBuDdp6g36aAXNodyg8zERAbneleEeHAXKCa8vecRlybt334p7l2wskaGTgZv8FfB0/gqFY8q9UzO4MBCYDuaZpZSLdKeLimTXjybhoboGaqwpBT1NkSdD3f4DG5NSmEeYXpHT5ahoZZlhSvNvZ3TYmEw/pWmut1rsNmCw4d8745n1DGBm6Tzm19QSwECFAMUAAAACADoBZRdGGnNEqMBAACBAwAADwAAAAAAAAAAAAAAgAEAAAAAaW1zbWFuaWZlc3QueG1sUEsBAhQDFAAAAAgA6AWUXVMvtpuQAAAAtgAAABUAAAAAAAAAAAAAAIAB0AEAAGNvbnRlbnQvbGVzc29uMDEuaHRtbFBLBQYAAAAAAgACAIAAAACTAgAAAAA=' },
+    { name: '03_duplicate_ids_2004.zip', b64: 'UEsDBBQAAAAIAOgFlF2mnh//iAEAALoDAAAPAAAAaW1zbWFuaWZlc3QueG1szVNNT+MwEL33V1g+LYfWCXBYVU4QgoKQ6LJqy3ll7EljyXaieEq7/PqdpEkhLLe97C1+X/M8cuTVwTv2Ck20Vch4Oks4g6ArY8M248+bu+l3fpVPpFfBFhCRWQMBbWGhyfjy+sfD3WK9md4+/5wmyQUfB00Yo/AQM14i1nMh9vv9zPq4ddWLcrOq2YpDNIIQXf96Tev05Jgr43Q98hESAE+mTtCaLnhOLukBlVGochl1CV7l17ePbH3ztFpK0SM901fMz5Pkkl1iyRbGIgGDbuClOGW2A2gwreBNtdLIDBRq5zDjT6v79vZdiU+q0arGOlKiRQf5TeVrZ1XQwFZQNBBLaNg3syNQKwQWFfFwJsVRPpgtgh/FP2wWy2nKP2ANFBlfLdaE5sOwUtVI+ekQJ0Ub9I+pX4VJ8XER3f5GSOwgum61azTE3jScRx2Owxj+riHje3jRVUBiOetewDzqqvFHkj45K7uGNhg4zEr07n3hhXXwNy2GwsPw/63L+4nWRG+y/w/zyR9QSwMEFAAAAAgA6AWUXVMvtpuQAAAAtgAAAAoAAABpbmRleC5odG1sNc6xDoJADAbg3aeoN+mgFzaHcoPMxEQG53pXhHhwFygmvL3nEZcm7d9+Ke5dsLJGhk4Gb/BXwdP4KhWPKvVMzuDAQmA7mmaWUi3Sni4pk148m4aG6BmqsKQU9TZEnQ93+AxuTUphHmF6R0+WoaGWZYUrzb2d02JhMP6Vprrda7DZgsOHfO+OZ9QxgZuk85tfUEsBAhQDFAAAAAgA6AWUXaaeH/+IAQAAugMAAA8AAAAAAAAAAAAAAIABAAAAAGltc21hbmlmZXN0LnhtbFBLAQIUAxQAAAAIAOgFlF1TL7abkAAAALYAAAAKAAAAAAAAAAAAAACAAbUBAABpbmRleC5odG1sUEsFBgAAAAACAAIAdQAAAG0CAAAAAA==' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var dropzone, fileInput, chooseBtn, sampleBtn, demoMsg, demoResults, summaryEl, diffBanner, resultBody, resultTable, demoCount, csvBtn, printBtn, baselineBtn, checkoutNote;
+  var currentResults = [];
+  var BASELINE_KEY = 'sbi_baseline_v1';
+
+  function setMsg(text) {
+    if (!demoMsg) return;
+    if (!text) { demoMsg.hidden = true; demoMsg.textContent = ''; return; }
+    demoMsg.hidden = false;
+    demoMsg.textContent = text;
+  }
+
+  function b64ToU8(b64) {
+    var bin = atob(b64);
+    var u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+
+  function sortResults(list) {
+    var rank = { ERROR: 0, WARN: 1, OK: 2 };
+    return list.slice().sort(function (a, b) {
+      var d = rank[sbiStatus(a)] - rank[sbiStatus(b)];
+      if (d) return d;
+      return a.package < b.package ? -1 : (a.package > b.package ? 1 : 0);
+    });
+  }
+
+  function renderResults(results) {
+    if (!summaryEl || !resultBody || !demoResults) return;
+    var sorted = sortResults(results);
+    var total = results.length;
+    var ok = 0, warn = 0, err = 0;
+    results.forEach(function (r) { var s = sbiStatus(r); if (s === 'OK') ok++; else if (s === 'WARN') warn++; else err++; });
+
+    summaryEl.textContent = '';
+    function sumCard(num, label, color) {
+      var c = document.createElement('div'); c.className = 'sum-card';
+      var b = document.createElement('b'); b.textContent = String(num); if (color) b.style.color = color;
+      var sp = document.createElement('span'); sp.textContent = label;
+      c.appendChild(b); c.appendChild(sp); summaryEl.appendChild(c);
+    }
+    sumCard(total, 'Packages checked', null);
+    sumCard(ok, 'Ready (no errors)', '#15803d');
+    sumCard(warn, 'Warnings only', '#b45309');
+    sumCard(err, 'Errors found', '#b91c1c');
+
+    resultBody.textContent = '';
+    sorted.forEach(function (r) {
+      var st = sbiStatus(r);
+      var tr = document.createElement('tr');
+
+      var tdName = document.createElement('td'); tdName.textContent = r.package; tr.appendChild(tdName);
+
+      var tdStatus = document.createElement('td');
+      var badge = document.createElement('span'); badge.className = 'badge ' + (st === 'OK' ? 'ok' : (st === 'WARN' ? 'warn' : 'err'));
+      badge.textContent = st === 'OK' ? 'Ready' : st; tdStatus.appendChild(badge); tr.appendChild(tdStatus);
+
+      var tdVer = document.createElement('td'); tdVer.textContent = r.scorm_version; tr.appendChild(tdVer);
+
+      var tdE = document.createElement('td'); tdE.className = 'num'; tdE.textContent = String(r.errors); tr.appendChild(tdE);
+      var tdW = document.createElement('td'); tdW.className = 'num'; tdW.textContent = String(r.warnings); tr.appendChild(tdW);
+
+      var tdFind = document.createElement('td'); tdFind.className = 'findings';
+      if (!r.issues.length) {
+        var span = document.createElement('span'); span.className = 'rest'; span.textContent = 'No structural issues found.'; tdFind.appendChild(span);
+      } else {
+        var errs = r.issues.filter(function (i) { return i.level === 'ERROR'; });
+        var first = errs.length ? errs[0] : r.issues[0];
+        var fd = document.createElement('div'); fd.className = 'first';
+        fd.textContent = (first.level === 'ERROR' ? 'Fix first: ' : 'Check: ') + first.message;
+        tdFind.appendChild(fd);
+        var rest = r.issues.filter(function (i) { return i !== first; });
+        if (rest.length) {
+          var rd = document.createElement('div'); rd.className = 'rest';
+          rd.textContent = rest.map(function (i) { return '· [' + i.level + '] ' + i.code + ' — ' + i.message; }).join(' ');
+          rd.style.display = 'block'; rd.style.marginTop = '2px';
+          tdFind.appendChild(rd);
+        }
+      }
+      tr.appendChild(tdFind);
+      resultBody.appendChild(tr);
+    });
+
+    demoCount.textContent = total + ' checked';
+    demoResults.hidden = false;
+    renderDiff();
+  }
+
+  function getBaseline() {
+    try {
+      var raw = localStorage.getItem(BASELINE_KEY);
+      if (!raw) return null;
+      var b = JSON.parse(raw);
+      if (!b || !Array.isArray(b.packages)) return null;
+      return b;
+    } catch (e) { return null; }
+  }
+
+  function renderDiff() {
+    if (!diffBanner) return;
+    var base = getBaseline();
+    if (!base || !currentResults.length) { diffBanner.hidden = true; return; }
+    var baseMap = new Map();
+    base.packages.forEach(function (p) { baseMap.set(p.name, p); });
+    var resolved = new Set(), added = new Set(), nowClean = 0, stillFlagged = 0, matched = 0;
+    currentResults.forEach(function (r) {
+      var prev = baseMap.get(r.package);
+      if (!prev) return;
+      matched++;
+      var nowCodes = new Set(r.issues.map(function (i) { return i.code; }));
+      var prevCodes = new Set(prev.codes || []);
+      prevCodes.forEach(function (c) { if (!nowCodes.has(c)) resolved.add(c); });
+      nowCodes.forEach(function (c) { if (!prevCodes.has(c)) added.add(c); });
+      var nowSt = sbiStatus(r);
+      if (prev.status === 'ERROR' && nowSt === 'OK') nowClean++;
+      if (nowSt !== 'OK') stillFlagged++;
+    });
+    if (!matched) { diffBanner.hidden = true; return; }
+    var dateTxt = '';
+    try { dateTxt = new Date(base.savedAt).toLocaleString(); } catch (e) { dateTxt = base.savedAt || ''; }
+    diffBanner.hidden = false;
+    diffBanner.textContent = 'Re-check vs baseline saved ' + dateTxt + ': ' + resolved.size + ' issue type(s) resolved, ' + added.size + ' new, ' + nowClean + ' package(s) now clean, ' + stillFlagged + ' still flagged.';
+  }
+
+  function runBufferList(items) {
+    var chain = Promise.resolve();
+    var out = [];
+    items.forEach(function (it) {
+      chain = chain.then(function () {
+        return sbiInspectZipBuffer(it.buffer, it.name).then(function (r) { out.push(r); });
+      });
+    });
+    return chain.then(function () { return out; });
+  }
+
+  function handleFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    var zips = files.filter(function (f) { return /\.zip$/i.test(f.name); });
+    if (!zips.length) { setMsg('No .zip files found. Choose SCORM .zip packages (or run the 3 sample packages).'); return; }
+    var note = '';
+    if (zips.length > FREE_LIMIT) {
+      note = 'Free check covers ' + FREE_LIMIT + ' packages per run — you selected ' + zips.length + '. Checking the first ' + FREE_LIMIT + '. Pro unlocks unlimited batches.';
+      zips = zips.slice(0, FREE_LIMIT);
+    }
+    setMsg('Checking ' + zips.length + ' package(s) locally in your browser…');
+    var chain = Promise.resolve();
+    var out = [];
+    zips.forEach(function (f) {
+      chain = chain.then(function () { return f.arrayBuffer(); }).then(function (buf) {
+        return sbiInspectZipBuffer(buf, f.name).then(function (r) { out.push(r); });
+      }).catch(function (e) {
+        out.push({ package: f.name, scorm_version: 'unknown', manifest_path: '', resources: 0, files_declared: 0, errors: 1, warnings: 0, issues: [{ code: 'not_a_zip', level: 'ERROR', message: 'Could not read the file (' + (e && e.message ? e.message : 'error') + ').' }] });
+      });
+    });
+    chain.then(function () {
+      currentResults = out;
+      renderResults(out);
+      setMsg(note || ('Checked ' + out.length + ' package(s). Files stayed in your browser.'));
+    });
+  }
+
+  function runSamples() {
+    setMsg('Running the 3 sample packages…');
+    var items = SAMPLE_PACKAGES.map(function (s) { var u8 = b64ToU8(s.b64); return { name: s.name, buffer: u8.buffer }; });
+    runBufferList(items).then(function (out) {
+      currentResults = out;
+      renderResults(out);
+      setMsg('Sample run: 3 synthetic packages — 1 valid, 2 with errors. Drop your own .zip files to check them.');
+    });
+  }
+
+  function csvCell(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+
+  function exportCsv() {
+    if (!currentResults.length) return;
+    var header = ['package', 'status', 'scorm_version', 'resources', 'files_declared', 'errors', 'warnings', 'issue_codes', 'details'];
+    var rows = sortResults(currentResults).map(function (r) {
+      var codes = Array.from(new Set(r.issues.map(function (i) { return i.code; }))).sort().join(';');
+      var details = r.issues.map(function (i) { return i.level + ' ' + i.code + ': ' + i.message; }).join(' | ');
+      return [r.package, sbiStatus(r), r.scorm_version, r.resources, r.files_declared, r.errors, r.warnings, codes, details];
+    });
+    var csv = '\ufeff' + [header].concat(rows).map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'scorm-batch-check.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function saveBaseline() {
+    if (!currentResults.length) return;
+    try {
+      var payload = {
+        savedAt: new Date().toISOString(),
+        packages: currentResults.map(function (r) {
+          return { name: r.package, codes: Array.from(new Set(r.issues.map(function (i) { return i.code; }))), status: sbiStatus(r) };
+        })
+      };
+      localStorage.setItem(BASELINE_KEY, JSON.stringify(payload));
+      setMsg('Saved this run as a baseline in this browser. On your next check, we will show what got fixed and what is still open.');
+      renderDiff();
+    } catch (e) {
+      setMsg('Could not save the baseline in this browser (localStorage unavailable).');
+    }
+  }
+
+  function printSummary() {
+    if (!currentResults.length) return;
+    var pa = $('printArea');
+    if (!pa) { window.print(); return; }
+    pa.textContent = '';
+    var h1 = document.createElement('h1'); h1.textContent = 'SCORM migration pre-check summary'; pa.appendChild(h1);
+    var meta = document.createElement('p'); meta.className = 'meta';
+    meta.textContent = 'Generated locally in the browser on ' + new Date().toLocaleString() + ' · ' + currentResults.length + ' package(s) checked · no files uploaded. Independent structural pre-check — not a guarantee of LMS runtime compatibility (SCORM is a trademark of ADL).';
+    pa.appendChild(meta);
+    var s = summaryEl.cloneNode(true); s.className = 'summary'; pa.appendChild(s);
+    var tw = document.createElement('div'); tw.className = 'table-wrap';
+    tw.appendChild(resultTable.cloneNode(true)); pa.appendChild(tw);
+    var n = document.createElement('p'); n.className = 'note';
+    n.textContent = 'Scope: structural pre-migration audit only. Pair with an LMS sandbox or SCORM Cloud for runtime testing.';
+    pa.appendChild(n);
+    window.print();
+  }
+
+  function init() {
+    dropzone = $('dropzone'); fileInput = $('fileInput'); chooseBtn = $('chooseBtn'); sampleBtn = $('sampleBtn');
+    demoMsg = $('demoMsg'); demoResults = $('demoResults'); summaryEl = $('summary'); diffBanner = $('diffBanner');
+    resultBody = $('resultBody'); resultTable = $('resultTable'); demoCount = $('demoCount');
+    csvBtn = $('csvBtn'); printBtn = $('printBtn'); baselineBtn = $('baselineBtn'); checkoutNote = $('checkoutNote');
+
+    function openPicker() { if (fileInput) fileInput.click(); }
+    if (dropzone) {
+      dropzone.addEventListener('click', openPicker);
+      dropzone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
+      ['dragenter', 'dragover'].forEach(function (ev) { dropzone.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag'); }); });
+      ['dragleave', 'drop'].forEach(function (ev) { dropzone.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag'); }); });
+      dropzone.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+    }
+    if (chooseBtn) chooseBtn.addEventListener('click', function (e) { e.stopPropagation(); openPicker(); });
+    if (fileInput) fileInput.addEventListener('change', function () { handleFiles(fileInput.files); fileInput.value = ''; });
+    if (sampleBtn) sampleBtn.addEventListener('click', runSamples);
+    if (csvBtn) csvBtn.addEventListener('click', exportCsv);
+    if (printBtn) printBtn.addEventListener('click', printSummary);
+    if (baselineBtn) baselineBtn.addEventListener('click', saveBaseline);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-checkout]'), function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (checkoutNote) checkoutNote.textContent = 'Checkout is not connected yet — Paddle checkout links are added at launch (pending approval).';
+      });
+    });
+
+    var b = getBaseline();
+    if (b) {
+      setMsg('A baseline from a previous run is saved in this browser. Run a check to see the re-check diff.');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
