@@ -33,7 +33,6 @@
   nav.top a:hover{color:var(--ink)}
   .hero{padding:54px 0 46px}
   .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:40px;align-items:start}
-  .hero-grid > *{min-width:0}
   .kicker{display:inline-block;background:var(--accent-soft);color:#115e59;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:16px;letter-spacing:.01em}
   h1{font-size:clamp(32px,4.4vw,46px);line-height:1.08;margin:0 0 16px;letter-spacing:-.03em}
   .sub{font-size:18.5px;color:var(--muted);max-width:620px;margin:0 0 24px}
@@ -122,6 +121,7 @@
   #printArea{display:none}
   @media(max-width:900px){
     .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-grid > *{min-width:0}
     .pricing-grid{grid-template-columns:1fr}
     nav.top{display:none}
   }
