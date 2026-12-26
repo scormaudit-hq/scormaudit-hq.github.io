@@ -1,100 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Terms of Service — SCORM Batch Inspector</title>
+<meta name="description" content="Terms of Service for SCORM Batch Inspector (pre-launch).">
+<meta name="contact-email" content="">
 <style>
-  :root{--ink:#0b1220;--muted:#475569;--soft:#64748b;--line:#e2e8f0;--bg:#f6f8fb;--accent:#0f766e}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
-  header.site{border-bottom:1px solid var(--line);background:#fff}
-  header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;gap:12px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none;color:var(--ink)}
-  .brand .logo{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:900}
-  nav a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:14px;font-weight:600}
-  nav a:hover{text-decoration:underline}
-  main{padding:36px 0 56px}
-  .draft{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:11px 14px;font-size:13px;margin-bottom:22px}
-  h1{font-size:32px;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
-  h2{font-size:18px;margin:28px 0 8px;letter-spacing:-.01em}
-  p,li{font-size:14.5px;color:#334155}
-  .updated{font-size:12.5px;color:var(--soft);margin:0 0 20px}
-  a{color:var(--accent)}
-  footer.site{border-top:1px solid var(--line);background:#fff;padding:20px 0 32px;font-size:12px;color:var(--soft)}
-  footer.site nav{margin-bottom:8px}
-  footer.site nav a{margin-left:0;margin-right:14px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10142b);--ink:light-dark(#141a3c,#eef0fb);--muted:light-dark(#525a7d,#aeb6da);--rule:light-dark(#c3c8de,#3b4372);--link:light-dark(#2338a8,#a9b6ff);--note:light-dark(#f2f4fc,#181e3f);--focus:light-dark(#d6006c,#ffe07a)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:880px;margin-inline:auto;padding-inline:20px}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{border-bottom:1px solid var(--rule)}header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:14px}
+.brand{font-weight:750;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}nav a{padding-block:6px}nav a[aria-current=page]{font-weight:700;text-decoration:none}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:34px 0 8px}
+h2{font-size:21px;line-height:1.25;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:74ch}ul{margin:0 0 14px;padding-left:22px;max-width:74ch}li{margin-bottom:6px}
+.meta{color:var(--muted);font-size:14px}
+.notice{background:var(--note);border:1.5px solid var(--rule);padding:14px 16px;margin:18px 0 8px;max-width:74ch}
+footer{border-top:1px solid var(--rule);margin-top:44px;padding-block:24px 40px;font-size:14px;color:var(--muted)}
+footer a{overflow-wrap:anywhere}footer p{margin:0 0 8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);color:var(--ink);padding:10px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">✓</span> SCORM Batch Inspector</a>
-    <nav aria-label="Legal">
-      <a href="index.html">Home</a>
-      <a href="terms.html">Terms</a>
-      <a href="refund.html">Refund</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
-  </div>
-</header>
-<main>
-  <div class="wrap">
-    <div class="draft"><b>Pre-launch draft (placeholder).</b> Complete the bracketed fields and have this reviewed before enabling payments. This page is not legal advice.</div>
-    <h1>Terms of Service</h1>
-    <p class="updated">Last updated: [EFFECTIVE_DATE]</p>
-
-    <p>These Terms of Service (“Terms”) govern your access to and use of the SCORM Batch Inspector website, browser-based tools, reports and related services (collectively, the “Service”). The Service is operated by [LEGAL_ENTITY_NAME] (“we”, “us” or “our”). By using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
-
-    <h2>1. The Service</h2>
-    <p>SCORM Batch Inspector provides browser-based, rule-based structural checks for SCORM 1.2 and SCORM 2004 course packages (for example: missing files, broken references, duplicate identifiers, missing titles, manifest problems, and mixed package versions). The Service is a pre-migration structural aid only. It is not a certification, not an LMS conformance test, and not a guarantee that any package will run in any learning management system.</p>
-
-    <h2>2. Your files stay on your device</h2>
-    <p>When you use the browser checker, your course packages are read and processed locally in your browser. We do not receive, view, upload or store your course files. You are responsible for keeping your own backups and for ensuring you have the right to process the files you select.</p>
-
-    <h2>3. Accounts and plans</h2>
-    <p>We offer a free tier (up to 20 packages per run as shown on the site) and paid plans: <b>Pro</b> (USD $79 per month, automatically renewing until cancelled) and <b>Migration Pass</b> (USD $129 for a one-time 30-day pass). Features, limits and prices are those shown on the site at the time of purchase. We may change prices or plan features prospectively with notice; changes do not affect an active prepaid period.</p>
-
-    <h2>4. Payment, taxes and Merchant of Record</h2>
-    <p>Paid orders are processed by <b>Paddle.com Market Ltd</b> (or its applicable group entity) acting as Merchant of Record. Paddle’s checkout terms, privacy notice and refund handling apply to your purchase in addition to these Terms. Prices are shown in USD and may exclude taxes, which are calculated at checkout based on your location. You authorise the applicable payment method to be charged on a recurring basis for Pro until you cancel.</p>
-
-    <h2>5. Cancellation</h2>
-    <p>You can cancel a Pro subscription at any time through the link in your purchase confirmation or by contacting us. Cancellation takes effect at the end of the current billing period; you keep access until then. Migration Pass is a one-time purchase and does not renew. Refunds are handled under our <a href="refund.html">Refund Policy</a>.</p>
-
-    <h2>6. Acceptable use</h2>
-    <p>You agree not to: (a) use the Service for unlawful purposes or in breach of third-party rights; (b) try to disrupt, overload or gain unauthorised access to the Service or its infrastructure; (c) resell or redistribute the Service or access to it without our written permission; or (d) upload or process content you do not have the right to use. We may suspend access where we reasonably believe these Terms are being violated.</p>
-
-    <h2>7. Reports and outputs</h2>
-    <p>You may use the result tables, CSV files, reports and summaries generated by the Service for your own internal and client-facing migration work. You are responsible for reviewing the outputs and for the decisions you make based on them. Automated checks can miss problems and can report false positives; always test in an LMS sandbox or reference environment before a production migration.</p>
-
-    <h2>8. Intellectual property and trademarks</h2>
-    <p>The Service, its software and its content (excluding your files and outputs) are owned by [LEGAL_ENTITY_NAME] or its licensors and are protected by applicable law. SCORM is a trademark of Advanced Distributed Learning (ADL). We are not affiliated with, endorsed by, or certified by ADL. Other product names and trademarks are the property of their respective owners.</p>
-
-    <h2>9. Disclaimers</h2>
-    <p>The Service is provided “as is” and “as available” without warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or that any package will pass or work in your LMS.</p>
-
-    <h2>10. Limitation of liability</h2>
-    <p>To the maximum extent permitted by law, we will not be liable for any indirect, incidental, special, consequential or punitive damages, or for loss of data, profits, revenue or business opportunities, arising out of or related to the Service. Our total liability for any claim relating to the Service is limited to the amount you paid us (excluding taxes and Paddle fees) during the 12 months before the event giving rise to the claim. Nothing in these Terms limits liability that cannot be limited by law.</p>
-
-    <h2>11. Changes and termination</h2>
-    <p>We may update these Terms from time to time. We will post the updated Terms on this page with a new “Last updated” date. Continued use after the effective date means you accept the updated Terms. We may suspend or discontinue the Service at any time; if we discontinue a paid plan before the end of a prepaid period, we will refund the unused portion.</p>
-
-    <h2>12. Governing law and contact</h2>
-    <p>These Terms are governed by the laws of [GOVERNING_LAW_JURISDICTION], without regard to conflict-of-law rules. Questions about these Terms: [CONTACT_EMAIL] · [LEGAL_ENTITY_NAME], [BUSINESS_ADDRESS].</p>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html">SCORM Batch Inspector</a><nav aria-label="Legal"><a href="terms.html" aria-current="page">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund</a><a href="index.html">Back to site</a></nav></div></header>
+<main id="main" class="wrap">
+<h1>Terms of Service</h1>
+<p class="meta">Last updated: 25 December 2026 · SCORM Batch Inspector pre-launch terms</p>
+<div class="notice">Pre-launch version: no checkout is open on this Site and no payment can be taken through it. Features marked Roadmap, planned or soon on the Site are not built yet.</div>
+<section><h2>1. Who we are and what these Terms cover</h2><p>These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between you (&ldquo;you&rdquo; or &ldquo;Customer&rdquo;) and SCORM Audit HQ (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), the operator of the SCORM Batch Inspector service and of this website (the &ldquo;Site&rdquo;). By accessing the Site or sending us a request, you agree to these Terms and to our <a href="refund.html">Refund Policy</a> and <a href="privacy.html">Privacy Policy</a>. If you use the service on behalf of a company or other organisation, you confirm that you have authority to bind that organisation to these Terms. If you do not agree, do not use the Site.</p></section>
+<section><h2>2. The service</h2><p>SCORM Batch Inspector checks SCORM 1.2 and 2004 packages for missing files, broken launch links and manifest errors, and reports which packages to hold, which to review and which are ready.</p><p>The Site and the service are at a pre-launch, pilot stage. Today the free plan described on the Site works in your browser: a free check of up to 20 zips at a time, read inside your browser tab. Your course files are not uploaded. The paid plans shown on the Site, Pro (USD $79 per month) and the Migration Pass (USD $129 for a one-time 30-day pass), are proposed plans and are not on sale yet. Features marked &ldquo;Roadmap&rdquo;, &ldquo;planned&rdquo; or &ldquo;soon&rdquo; on the Site are not built yet and are not available. We may change what is included in the free pilot at any time.</p><p>The inspector reports problems found in the package files. It does not repair packages and does not certify that a course will work in any LMS. It is an independent tool and is not affiliated with or endorsed by ADL, the publisher of SCORM.</p></section>
+<section><h2>3. Eligibility</h2><p>The service is intended for businesses and professional users. You must be at least 18 years old and able to enter into a contract. You must give accurate contact information and keep it up to date.</p></section>
+<section><h2>4. Plans, prices and billing</h2><p>Prices shown on the Site are proposed pilot prices. As of 25 December 2026, the proposed plans and prices are: <b>Free</b> &mdash; $0, the browser check of up to 20 zips per batch; <b>Pro</b> &mdash; $79 per month, intended as a recurring monthly subscription; and <b>Migration Pass</b> &mdash; $129, intended as a one-time 30-day pass for one migration project that does not renew. No checkout is open on the Site and no payment can be taken through it at present. When a paid plan opens, the price, billing period and what is included will be confirmed with you in writing before any charge. Prices are in US dollars and exclude any local tax (such as VAT, GST or sales tax).</p><p>If paid plans open, payments are intended to be processed by a third-party payment provider acting as Merchant of Record, whose buyer terms will also apply. We will name that provider on the Site before any billing starts.</p></section>
+<section><h2>5. Refunds and cancellation</h2><p>See our <a href="refund.html">Refund Policy</a>. Because no payment can be made through the Site at present, no refund can arise yet. When paid plans open, we intend to offer a 30-day money-back guarantee on a first paid plan (Pro or Migration Pass), and we will confirm the final terms on the Site before billing starts.</p></section>
+<section><h2>6. Your documents and data</h2><p>The zip check on this Site reads your files inside your browser tab. Your course files are not uploaded or transmitted. No email address is connected to the Site yet, so the request form only builds a text that you can copy or save. Do not send learner names or other personal data. See our <a href="privacy.html">Privacy Policy</a> for how we handle personal data.</p></section>
+<section><h2>7. Acceptable use</h2><p>You agree not to misuse the Site: not to attempt to break, overload or disrupt it, not to reverse engineer it except as permitted by law, and not to use it for unlawful purposes. You are responsible for the documents and information you choose to send us and for having the right to share them.</p></section>
+<section><h2>8. Intellectual property</h2><p>All content on the Site, including text, design and code, belongs to SCORM Audit HQ or is used with permission. The fonts embedded in the pages are used under the SIL Open Font License 1.1 (see FONT-LICENSES.txt). You may not copy or redistribute the Site except as permitted by these Terms or by law.</p></section>
+<section><h2>9. Availability, accuracy and disclaimers</h2><p>The Site is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties of any kind to the extent permitted by law. The inspector reports problems found in the package files. It does not repair packages and does not certify that a course will work in any LMS. It is an independent tool and is not affiliated with or endorsed by ADL, the publisher of SCORM.</p><p>We may change, suspend or withdraw the Site or any part of it, including any planned feature, at any time. Nothing on the Site is a promise that a planned feature will be released.</p></section>
+<section><h2>10. Limitation of liability</h2><p>To the extent permitted by law, we are not liable for any indirect, incidental or consequential loss, or for loss of profit, revenue, data or business, arising out of or in connection with the Site or the service. Nothing in these Terms limits any liability that cannot be limited by law.</p></section>
+<section><h2>11. Changes to these Terms</h2><p>We may update these Terms as the service develops. We will change the &ldquo;Last updated&rdquo; date above and, if a change is material, give reasonable notice on the Site. Continued use of the Site after a change means you accept the updated Terms.</p></section>
+<section><h2>12. Governing law and contact</h2><p>These Terms are governed by the laws of the Republic of Korea, without regard to its conflict of law rules. The SCORM Audit HQ contact inbox is being set up and no email address is published yet. When it opens, it will be shown on the Site.</p></section>
 </main>
-<footer class="site">
-  <div class="wrap">
-    <nav aria-label="Legal">
-      <a href="terms.html">Terms of Service</a>
-      <a href="refund.html">Refund Policy</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="mailto:contact@scormbatchinspector.example">Contact</a>
-    </nav>
-    <div>SCORM is a trademark of Advanced Distributed Learning (ADL). SCORM Batch Inspector is an independent tool and is not affiliated with, endorsed by, or certified by ADL.</div>
-  </div>
-</footer>
+<footer><div class="wrap"><p>SCORM Audit HQ · SCORM Batch Inspector</p><p><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="refund.html">Refund Policy</a> · <a href="index.html">Back to the main page</a></p><p>Contact: coming soon (inbox being set up)</p></div></footer>
 </body>
 </html>
